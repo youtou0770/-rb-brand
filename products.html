@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | RB Brand</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;margin:0}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+.card{
+border:1px solid #ddd;
+border-radius:10px;
+padding:15px;
+text-align:center;
+}
+.card img{
+width:100%;
+border-radius:8px;
+}
+button{
+background:#111;
+color:#fff;
+border:none;
+padding:12px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RB Brand Products</h1>
+</header>
+
+<div class="products" id="products"></div>
+
+<script>
+const products=[
+{
+name:"RB Jersey",
+price:"49$",
+image:"https://via.placeholder.com/400x450"
+},
+{
+name:"RB Premium",
+price:"59$",
+image:"https://via.placeholder.com/400x450"
+}
+];
+
+const container=document.getElementById("products");
+
+products.forEach(p=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p>${p.price}</p>
+<button>Buy Now</button>
+</div>`;
+});
+</script>
+
+</body>
+</html>
